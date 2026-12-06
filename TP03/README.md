@@ -74,12 +74,35 @@ En todas las imágenes, el rango sin falsos positivos va de 0,29 a 0,33; el umbr
 falso negativo es el logo del vaso de `coca_retro_2.png`, de unos 42 px de ancho, por debajo del tamaño mínimo del
 template.
 
-## Limitaciones
+## Comparación con la primera versión del código
+
+Evaluada con la misma referencia, la primera versión del notebook obtenía:
+
+| Punto | Primera versión | Versión final |
+|---|---|---|
+| 1 | 1 de 6 correctas | 6 de 6 correctas |
+| 2 | 1 TP, 25 FP, 17 FN | 18 TP, 0 FP, 0 FN |
+| 3 | precision 6%, recall 8% | precision 100%, recall 96% |
+
+Las principales dificultades fueron:
+
+- **Polaridad:** solo se aceptaban correlaciones positivas, así que no se encontraban los logos blancos sobre rojo.
+- **Escalas:** había un rango fijo que no alcanzaba para logos grandes, y no se buscaban logos cortados por el borde.
+- **Color:** una máscara de rojo generaba cajas sobre tapas y etiquetas en la góndola.
+- **Generalización:** el punto 3 aplicaba la detección múltiple solo cuando el archivo se llamaba `coca_multi.png`.
+- **Validación:** no se medía si las detecciones eran correctas.
+
+El detalle de cada dificultad y su solución está en el notebook.
+
+## Limitaciones y recomendaciones
 
 - El umbral y el tamaño mínimo se eligieron con estas mismas siete imágenes, y el margen del umbral en el conjunto
-  completo es chico (0,29-0,33). Con imágenes nuevas podría hacer falta reajustarlo.
+  completo es chico (0,29-0,33). Con más imágenes, convendría separar un conjunto para ajustar y otro para medir.
 - El template matching no tolera rotaciones grandes ni deformaciones fuertes, y no detecta logos muy pequeños.
-- La confianza es una medida de similitud, no una probabilidad.
+  Para eso se podría buscar sobre la imagen ampliada y agregar versiones rotadas del template.
+- La confianza es una medida de similitud, no una probabilidad; habría que calibrarla si se necesita una.
+- La búsqueda tarda alrededor de un minuto; se puede acelerar reduciendo las imágenes grandes o refinando escalas
+  solo alrededor de los mejores candidatos.
 
 Para imágenes más variadas convendría usar descriptores locales (SIFT u ORB con homografía) o un detector entrenado.
 
