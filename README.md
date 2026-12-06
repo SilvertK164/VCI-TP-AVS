@@ -16,7 +16,7 @@ Trabajos prácticos de **Visión por Computadora I**, Especialización en Inteli
 |---|---|---|
 | TP1 | [`TP01/TP1.ipynb`](TP01/TP1.ipynb) | White Patch (balance de blancos) e histogramas en escala de grises |
 | TP2 | [`TP02/TP2.ipynb`](TP02/TP2.ipynb) | Detector de máximo enfoque en video con una métrica en el dominio de la frecuencia y *unsharp masking* |
-| TP3 | *pendiente* | |
+| TP3 | [`TP03/TP3.ipynb`](TP03/TP3.ipynb) | Detección del logo de Coca-Cola con *template matching* multiescala, detección múltiple y validación |
 
 ### TP1
 
@@ -46,6 +46,20 @@ Detalle de método y resultados en [`TP02/README.md`](TP02/README.md). El video 
 [`TP02/Data/`](TP02/Data/) desde
 [`Material_TPs/TP2`](https://github.com/FIUBA-Posgrado-Inteligencia-Artificial/vision_computadora_I/tree/main/Material_TPs/TP2).
 
+### TP3
+
+- **Detector.** *Template matching* multiescala que combina la correlación normalizada sobre la intensidad
+  (en valor absoluto, para detectar el logo rojo sobre blanco y blanco sobre rojo) y sobre el gradiente,
+  con máximos locales y supresión de no máximos.
+- **Punto 1.** Una detección por imagen: 6 de 6 correctas.
+- **Punto 2.** Detección múltiple en `coca_multi.png`, validada contra una referencia anotada a mano:
+  18 de 18 logos sin falsos positivos.
+- **Punto 3.** El mismo algoritmo y umbral en las 7 imágenes: precision 100%, recall 96%.
+
+Detalle de método, validación y limitaciones en [`TP03/README.md`](TP03/README.md). Las imágenes están
+copiadas en [`TP03/Data/`](TP03/Data/) desde
+[`Material_TPs/TP3`](https://github.com/FIUBA-Posgrado-Inteligencia-Artificial/vision_computadora_I/tree/main/Material_TPs/TP3).
+
 ## Cómo correrlo
 
 Requisitos: Python 3.12 o superior.
@@ -70,9 +84,9 @@ uv sync
 uv run jupyter lab
 ```
 
-Abrir el notebook del TP (`TP01/TP1.ipynb` o `TP02/TP2.ipynb`) y ejecutar las celdas en orden. Cada
-notebook lee sus datos (`TP01/data/`, `TP02/Data/`) con rutas relativas a su propia carpeta, que es el
-directorio de trabajo que usa Jupyter por defecto.
+Abrir el notebook del TP (`TP01/TP1.ipynb`, `TP02/TP2.ipynb` o `TP03/TP3.ipynb`) y ejecutar las celdas
+en orden. Cada notebook lee sus datos (`TP01/data/`, `TP02/Data/`, `TP03/Data/`) con rutas relativas a su
+propia carpeta, que es el directorio de trabajo que usa Jupyter por defecto.
 
 Para ejecutarlos de punta a punta sin abrir Jupyter:
 
@@ -81,6 +95,8 @@ cd TP01
 jupyter nbconvert --to notebook --execute --inplace TP1.ipynb
 cd ../TP02
 jupyter nbconvert --to notebook --execute --inplace TP2.ipynb
+cd ../TP03
+jupyter nbconvert --to notebook --execute --inplace TP3.ipynb
 ```
 
 ## Dependencias
@@ -88,7 +104,7 @@ jupyter nbconvert --to notebook --execute --inplace TP2.ipynb
 | Paquete | Uso |
 |---|---|
 | `numpy` | operaciones sobre arrays e histogramas |
-| `opencv-python` | lectura de imágenes y video, filtrado gaussiano |
+| `opencv-python` | lectura de imágenes y video, filtrado, *template matching* |
 | `matplotlib` | visualización |
 | `jupyter`, `ipykernel` | ejecución de los notebooks |
 
@@ -110,6 +126,13 @@ se ejecutó el notebook en [`requirements.txt`](requirements.txt).
 │   ├── TP2.ipynb          # notebook del TP2 (con salidas)
 │   ├── Data/
 │   │   └── focus_video.mov   # copia de Material_TPs/TP2 de la cátedra
+│   └── figuras/           # figuras exportadas del notebook
+├── TP03/
+│   ├── README.md          # resumen del TP3: método, validación y resultados
+│   ├── TP3.ipynb          # notebook del TP3 (con salidas)
+│   ├── Data/              # copia de Material_TPs/TP3 de la cátedra
+│   │   ├── images/
+│   │   └── template/
 │   └── figuras/           # figuras exportadas del notebook
 ├── pyproject.toml         # dependencias (versiones mínimas)
 ├── requirements.txt       # versiones exactas
